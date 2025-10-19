@@ -1,11 +1,11 @@
 {
-  "name": "nodejs-expressjs-mongodb-base-project",
+  "name": "role-based-access-controller",
   "private": true,
   "version": "1.0.0",
   "author": "Chu Quang Tú",
   "description": "Chu Quang Tú",
   "engines": {
-    "node": "20.x"
+    "node": ">=20.x"
   },
   "scripts": {
     "lint": "eslint src --ext js --report-unused-disable-directives --max-warnings 0",

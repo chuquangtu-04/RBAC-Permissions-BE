@@ -88,7 +88,6 @@ const refreshToken = async (req, res) => {
   try {
     // Cách 1: Lấy luôn từ Cookie đã đính kèm vào request
     const refreshTokenFromCookie = req.cookies?.refreshToken
-    console.log('🚀 ~ refreshToken ~ refreshTokenFromCookie:', refreshTokenFromCookie)
 
     // Cách 2: Từ localstorage phía FE sẽ truyền vào body khi gọi API
     const refreshTokenFromBody = req.body?.refreshToken

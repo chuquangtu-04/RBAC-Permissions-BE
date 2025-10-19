@@ -1,12 +1,12 @@
 {
-  "name": "jwt-axios-interceptors-web",
+  "name": "role-base-access-controller",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "author": "Chu Quang Tú",
   "description": "Chu Quang Tú",
   "engines": {
-    "node": "20.x"
+    "node": ">=20.x"
   },
   "scripts": {
     "dev": "vite",
