@@ -18,11 +18,11 @@ function Login() {
   const navigate = useNavigate()
 
   const submitLogIn = async (data) => {
-    console.log('submit login: ', data)
     const res = await authorizedAxiosInstance.post(`${API_ROOT}/v1/users/login`, data)
     const userInfo = {
       id: res.data.id,
-      email: res.data.email
+      email: res.data.email,
+      role: res.data.role
     }
     // Lưu token và thông tin của User vào Localstorage, dùng JS thuần
     // Giới thiệu thêm kiến thức dùng customHook (https://usehooks.com/uselocalstorage)

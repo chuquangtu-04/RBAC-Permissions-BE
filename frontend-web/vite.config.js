@@ -10,8 +10,15 @@ export default defineConfig({
     'process.env': process.env
   },
   plugins: [
-    react(),
-    svgr()
+    svgr({
+      svgrOptions: {
+        exportType: 'named', // 👈 quan trọng: thêm dòng này
+        ref: true,
+        svgo: false,
+        titleProp: true
+      }
+    }),
+    react()
   ],
   // base: './'
   resolve: {

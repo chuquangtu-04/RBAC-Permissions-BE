@@ -8,14 +8,19 @@ import { ACCESS_TOKEN_SECRET_SIGNATURE, JwtProvider, REFRESH_TOKEN_SECRET_SIGNAT
  * Nếu muốn học kỹ và chuẩn chỉnh đầy đủ hơn thì xem Playlist này nhé:
  * https://www.youtube.com/playlist?list=PLP6tw4Zpj-RIMgUPYxhLBVCpaBs94D73V
  */
+const MOCK_ROLES = {
+  CLIENT: 'client',
+  MODERATOR: 'moderator',
+  ADMIN: 'admin'
+}
 const MOCK_DATABASE = {
   USER: {
     ID: 'trungquandev-sample-id-12345678',
-    EMAIL: 'trungquandev.official@gmail.com',
-    PASSWORD: 'trungquandev@123'
+    EMAIL: 'orangematernity@gmail.com',
+    PASSWORD: 'trungquandev@123',
+    ROLE: MOCK_ROLES.CLIENT
   }
 }
-
 
 const login = async (req, res) => {
   try {
@@ -27,14 +32,15 @@ const login = async (req, res) => {
     // Trường hợp nhập đúng thông tin tài khoản, tạo token và trả về cho phía Client
     const userInfo = {
       id: MOCK_DATABASE.USER.ID,
-      email: MOCK_DATABASE.USER.EMAIL
+      email: MOCK_DATABASE.USER.EMAIL,
+      role: MOCK_DATABASE.USER.ROLE
     }
     // Tạo ra 2 loại token, accessToken và refreshToken để trả về cho phía FE
     const accessToken = await JwtProvider.generateToken(
       userInfo,
       ACCESS_TOKEN_SECRET_SIGNATURE,
-      // '1h'
-      5
+      '1h'
+      // 5
     )
     const refreshToken = await JwtProvider.generateToken(
       userInfo,
@@ -104,7 +110,8 @@ const refreshToken = async (req, res) => {
     // vì vậy có thể lấy luôn từ decoded ra, tiết kiệm query vào DB để lấy data mới.
     const userInfo = {
       id: refreshTokenDecoded.id,
-      email: refreshTokenDecoded.email
+      email: refreshTokenDecoded.email,
+      role: refreshTokenDecoded.role
     }
     console.log('🚀 ~ refreshToken ~ userInfo:', userInfo)
 
@@ -112,8 +119,8 @@ const refreshToken = async (req, res) => {
     const accessToken = await JwtProvider.generateToken(
       userInfo,
       ACCESS_TOKEN_SECRET_SIGNATURE,
-      5
-      // '1h'
+      // 5
+      '1h'
     )
     // Res lại cookie accessToken mới cho trường hợp sử dụng cookie
     res.cookie('accessToken', accessToken, {
