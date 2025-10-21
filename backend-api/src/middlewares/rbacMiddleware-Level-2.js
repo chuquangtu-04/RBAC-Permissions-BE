@@ -36,7 +36,7 @@ const isValidPermission = (requiredPermissions) => async (req, res, next) => {
     // Bước 06: Nếu role và permission hợp lệ thì cho phép request đi tiếp sang validation or controller
     next()
   } catch (error) {
-    console.log('Error from rbacMiddleware_level_1')
+    console.log('Error from rbacMiddleware_level_2')
     res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({ message: 'Oops! Something went wrong.' })
   }
 }

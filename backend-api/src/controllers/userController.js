@@ -4,6 +4,7 @@ import ms from 'ms'
 import { ACCESS_TOKEN_SECRET_SIGNATURE, JwtProvider, REFRESH_TOKEN_SECRET_SIGNATURE } from '~/providers/JwtProvider'
 import { MOCK_DATABASE_LEVEL_1 } from '~/models/mockDatabase-level-1'
 import { MOCK_DATABASE_LEVEL_2 } from '~/models/mockDatabase-level-2'
+import { MOCK_DATABASE_LEVEL_3 } from '~/models/mockDatabase-level-3'
 
 /**
  * Mock nhanh thông tin user thay vì phải tạo Database rồi query.
@@ -13,17 +14,18 @@ import { MOCK_DATABASE_LEVEL_2 } from '~/models/mockDatabase-level-2'
 
 const login = async (req, res) => {
   try {
-    if (req.body.email !== MOCK_DATABASE_LEVEL_2.EMAIL || req.body.password !== MOCK_DATABASE_LEVEL_2.PASSWORD) {
+    if (req.body.email !== MOCK_DATABASE_LEVEL_3.EMAIL || req.body.password !== MOCK_DATABASE_LEVEL_3.PASSWORD) {
       res.status(StatusCodes.FORBIDDEN).json({ message: 'Your email or password is incorrect!' })
       return
     }
 
     // Trường hợp nhập đúng thông tin tài khoản, tạo token và trả về cho phía Client
     const userInfo = {
-      id: MOCK_DATABASE_LEVEL_2.ID,
-      email: MOCK_DATABASE_LEVEL_2.EMAIL,
+      id: MOCK_DATABASE_LEVEL_3.ID,
+      email: MOCK_DATABASE_LEVEL_3.EMAIL,
       // role: MOCK_DATABASE_LEVEL_1.ROLE
-      role: MOCK_DATABASE_LEVEL_2.ROLE
+      // role: MOCK_DATABASE_LEVEL_2.ROLE
+      role: MOCK_DATABASE_LEVEL_3.ROLES
     }
     // Tạo ra 2 loại token, accessToken và refreshToken để trả về cho phía FE
     const accessToken = await JwtProvider.generateToken(
