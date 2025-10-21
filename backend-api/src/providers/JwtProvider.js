@@ -20,7 +20,8 @@ const verifyToken = async (token, secretSignature) => {
   try {
     // Hàm verify của thư việ  Jwt
     return JWT.verify(token, secretSignature)
-  } catch (error) {throw new Error(error)}
+  } catch (error) {
+    throw new Error(error)}
 }
 
 /**
