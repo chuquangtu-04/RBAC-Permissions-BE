@@ -35,9 +35,6 @@ const isValidPermission = (requiredPermissions) => {
         rolePermissions.forEach(i => userPermissions.add(i))
       }
 
-      console.log('userPermissions: ', userPermissions)
-      console.log('userPermissions: ', Array.from(userPermissions))
-
       //  * Bước 5: Kiểm tra quyền truy cập.
       //  * Lưu ý: nếu không cung cấp mảng requiredPermissions hoặc mảng requiredPermissions là rỗng thì ý nghĩa ở đây thường là không check quyền => luôn cho phép truy cập API.
       //  * Hàm Every của js sẽ luôn trả về true nếu như mảng sử dụng là rỗng.

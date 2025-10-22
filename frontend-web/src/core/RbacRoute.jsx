@@ -1,5 +1,6 @@
 import { Navigate, Outlet } from 'react-router-dom'
 import { usePermission } from '~/hooks/usePermission'
+import { usePermission2 } from '~/hooks/usePermission'
 import { roles } from '~/config/rbacConfig'
 function RbacRouter({
   requiredPermission,
@@ -10,7 +11,7 @@ function RbacRouter({
   const userRole = user?.role || roles.CLIENT
 
   // Nếu như user không có quyền hạn thì điều hướng tới trang access-denied
-  const { hasPermission } = usePermission(userRole)
+  const { hasPermission } = usePermission2(userRole)
   if (!hasPermission(requiredPermission)) {
     return <Navigate to={redirectTo} replace={true}/>
   }

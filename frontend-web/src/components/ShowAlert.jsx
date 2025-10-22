@@ -20,7 +20,11 @@ function ShowAlert({ user }) {
         width: { md: 'max-content' }
       }}>
           Role hiện tại của User đang đăng nhập là:&nbsp;
-      <Typography variant="span" sx={{ fontWeight: 'bold', '&:hover': { color: '#fdba26' } }}>{user?.role}</Typography>
+      <Typography variant="span" sx={{ fontWeight: 'bold', '&:hover': { color: '#fdba26' } }}>
+        {Array.isArray(user?.role) ?
+          user?.role.map(i => i+' ')
+          : user?.role }
+      </Typography>
     </Alert>
   </> )
 }

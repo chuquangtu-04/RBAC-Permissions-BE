@@ -14,13 +14,14 @@ import ShowAlert from '~/components/ShowAlert'
 import authorizedAxiosInstance from '~/utils/authorizedAxios'
 import { API_ROOT, TAB_URLS } from '~/utils/constants'
 import { usePermission } from '~/hooks/usePermission'
+import { usePermission2 } from '~/hooks/usePermission'
 import { permissions } from '~/config/rbacConfig'
 
 function Dashboard() {
   const [user, setUser] = useState(null)
   const navigate = useNavigate()
   const location = useLocation()
-  const { hasPermission } = usePermission(user?.role)
+  const { hasPermission } = usePermission2(user?.role)
 
   // fn này có nhiệm vụ lấy ra giá trị tab dựa theo url sau khi refresh trang
   const getDefaultActiveFrom = () => {
